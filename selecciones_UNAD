@@ -1,0 +1,37 @@
+# Matriz de inventario
+
+inventario = [
+    [101, "Arroz", 10, 25],
+    [102, "Azucar", 30, 20],
+    [103, "Aceite", 5, 15],
+    [104, "Leche", 8, 20],
+    [105, "Harina", 25, 30]
+]
+
+
+
+def calcular_pedido(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+
+
+print("===== REPORTE DE REABASTECIMIENTO =====")
+
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+    print("-----------------------------------")
+    print("Articulo:", nombre)
+    print("Cantidad exacta a pedir:", cantidad)
